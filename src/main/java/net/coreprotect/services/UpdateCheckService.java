@@ -524,7 +524,7 @@ public final class UpdateCheckService {
                     + Phrase.build(Phrase.UPDATE_HEADER, "CoreProtect" + (communityEdition ? " " + ConfigHandler.COMMUNITY_EDITION : ""))
                     + Color.WHITE + " -----");
             if (knownLatest != null) {
-                Chat.sendMessage(user, Color.DARK_AQUA + Phrase.build(Phrase.UPDATE_NOTICE, Color.WHITE, "CoreProtect CE v" + knownLatest));
+                Chat.sendMessage(user, Color.DARK_AQUA + Phrase.build(Phrase.UPDATE_NOTICE, Color.WHITE, "CoreProtect EC v" + knownLatest));
                 Chat.sendLink(user, Color.DARK_AQUA, Phrase.LINK_DOWNLOAD, Color.WHITE, "www.coreprotect.net/download/", "https://www.coreprotect.net/download/");
             }
             else {

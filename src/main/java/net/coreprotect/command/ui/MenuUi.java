@@ -357,11 +357,11 @@ public final class MenuUi {
         addTopicButton(screen, "Limpeza", "purge", safeLabel);
         addTopicButton(screen, "Teleporte", "teleport", safeLabel);
         addTopicButton(screen, "Status", "status", safeLabel);
-        addTopicButton(screen, "Reload", "reload", safeLabel);
+        addTopicButton(screen, "Recarregar", "reload", safeLabel);
         addTopicButton(screen, "Usuários (u:)", "u", safeLabel);
         addTopicButton(screen, "Tempo (t:)", "t", safeLabel);
         addTopicButton(screen, "Raio (r:)", "r", safeLabel);
-        addTopicButton(screen, "Coords (c:)", "c:", safeLabel);
+        addTopicButton(screen, "Coordenadas (c:)", "c:", safeLabel);
         addTopicButton(screen, "Ação (a:)", "a", safeLabel);
         addTopicButton(screen, "Incluir (i:)", "i:", safeLabel);
         addTopicButton(screen, "Excluir (e:)", "e", safeLabel);

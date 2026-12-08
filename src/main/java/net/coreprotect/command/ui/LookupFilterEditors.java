@@ -476,7 +476,7 @@ final class LookupFilterEditors {
                     openSimpleActionSubEditor(p, host, draft, "inventory", List.of("inventory", "+inventory", "-inventory"), invNote))));
 
             for (String single : new String[] { "kill", "spawn", "sign" }) {
-                String display = single.equals("kill") ? "morte" : single.equals("spawn") ? "spawn" : "placa";
+                String display = actionDisplayLabel(single);
                 String singleLabel = single.equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + display : display;
                 screen.addButton(UiButton.of(singleLabel, "a:" + single, UiAction.callback((p, r) ->
                         host.reopenHub(p, draft.toBuilder().action(single).build()))));
@@ -542,28 +542,32 @@ final class LookupFilterEditors {
                     openSimpleActionSubEditor(p, host, draft, "kill / spawn", List.of("kill", "spawn", "kill,spawn"), null))));
         }
         else if (canKill) {
-            String killLabel = "kill".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "morte" : "morte";
+            String display = actionDisplayLabel("kill");
+            String killLabel = "kill".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + display : display;
             screen.addButton(UiButton.of(killLabel, "a:kill", UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action("kill").build()))));
         }
         else if (canSpawn) {
-            String spawnLabel = "spawn".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "spawn" : "spawn";
+            String display = actionDisplayLabel("spawn");
+            String spawnLabel = "spawn".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + display : display;
             screen.addButton(UiButton.of(spawnLabel, "a:spawn", UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action("spawn").build()))));
         }
 
         if (canChat && canCommand) {
             boolean active = matchesAny(currentAction, "chat", "command", "chat,command");
-            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "chat / cmd…", "chat, command, chat,command", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "chat / comando…", "chat, command, chat,command", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "chat / command", List.of("chat", "command", "chat,command"), null))));
         }
         else if (canChat) {
-            String chatLabel = "chat".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "chat" : "chat";
+            String display = actionDisplayLabel("chat");
+            String chatLabel = "chat".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + display : display;
             screen.addButton(UiButton.of(chatLabel, "a:chat", UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action("chat").build()))));
         }
         else if (canCommand) {
-            String cmdLabel = "command".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "command" : "command";
+            String display = actionDisplayLabel("command");
+            String cmdLabel = "command".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + display : display;
             screen.addButton(UiButton.of(cmdLabel, "a:command", UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action("command").build()))));
         }
@@ -582,7 +586,8 @@ final class LookupFilterEditors {
         }
         if (otherActions.size() == 1) {
             String single = otherActions.get(0);
-            String singleLabel = single.equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + single : single;
+            String display = actionDisplayLabel(single);
+            String singleLabel = single.equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + display : display;
             screen.addButton(UiButton.of(singleLabel, "a:" + single, UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action(single).build()))));
         }
@@ -631,7 +636,7 @@ final class LookupFilterEditors {
         UiForm.Builder form = UiForm.builder(Phrase.build(Phrase.UI_FIELD_ACTION) + " - " + Phrase.build(Phrase.UI_ACTION_MULTI_ACTION));
         form.addIntro(Color.DARK_AQUA + Phrase.build(Phrase.UI_LABEL_CURRENT, Color.WHITE + (currentCsv.isEmpty() ? Phrase.build(Phrase.UI_MODE_ALL) : currentCsv)));
         for (String token : allowedTokens) {
-            form.addInput(UiInput.bool(actionInputKey(token), token, containsCsvToken(currentCsv, token)));
+            form.addInput(UiInput.bool(actionInputKey(token), actionDisplayLabel(token), containsCsvToken(currentCsv, token)));
         }
         form.submitLabel(Phrase.build(Phrase.UI_ACTION_APPLY));
         form.cancelButton(UiButton.of(Phrase.build(Phrase.UI_ACTION_BACK), UiAction.callback((p, r) ->
@@ -671,14 +676,16 @@ final class LookupFilterEditors {
 
     private static boolean openSimpleActionSubEditor(Player player, Host host, UiFilterDraft draft, String subtitle, List<String> actions, String note) {
         String current = draft.action().trim();
-        UiScreen.Builder screen = UiScreen.builder(Phrase.build(Phrase.UI_FIELD_ACTION) + " - " + subtitle)
+        UiScreen.Builder screen = UiScreen.builder(Phrase.build(Phrase.UI_FIELD_ACTION) + " - " + actionGroupTitle(subtitle))
                 .columns(3);
-        screen.addBody(Color.DARK_AQUA + Phrase.build(Phrase.UI_LABEL_CURRENT, Color.WHITE + (current.isEmpty() ? Phrase.build(Phrase.UI_MODE_ALL) : current)));
+        String currentDisplay = current.isEmpty() ? Phrase.build(Phrase.UI_MODE_ALL) : actionDisplayLabel(current);
+        screen.addBody(Color.DARK_AQUA + Phrase.build(Phrase.UI_LABEL_CURRENT, Color.WHITE + currentDisplay));
         if (note != null && !note.isEmpty()) {
             screen.addBody(Color.GREY + note);
         }
         for (String opt : actions) {
-            String btnLabel = opt.equalsIgnoreCase(current) ? Color.DARK_AQUA + opt : opt;
+            String display = actionDisplayLabel(opt);
+            String btnLabel = opt.equalsIgnoreCase(current) ? Color.DARK_AQUA + display : display;
             screen.addButton(UiButton.of(btnLabel, "a:" + opt, UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action(opt).build()))));
         }
@@ -1310,6 +1317,98 @@ final class LookupFilterEditors {
             }
         }
         return false;
+    }
+
+    /** Rótulo in-game em pt-BR; o valor técnico do comando permanece em inglês. */
+    private static String actionDisplayLabel(String token) {
+        if (token == null || token.isEmpty()) {
+            return "";
+        }
+        switch (token.toLowerCase(Locale.ROOT)) {
+            case "block":
+                return "bloco";
+            case "+block":
+                return "+bloco";
+            case "-block":
+                return "-bloco";
+            case "container":
+                return "contêiner";
+            case "+container":
+                return "+contêiner";
+            case "-container":
+                return "-contêiner";
+            case "inventory":
+                return "inventário";
+            case "+inventory":
+                return "+inventário";
+            case "-inventory":
+                return "-inventário";
+            case "item":
+                return "item";
+            case "+item":
+                return "+item";
+            case "-item":
+                return "-item";
+            case "click":
+                return "clique";
+            case "kill":
+                return "morte";
+            case "spawn":
+                return "spawn";
+            case "kill,spawn":
+                return "morte,spawn";
+            case "sign":
+                return "placa";
+            case "chat":
+                return "chat";
+            case "command":
+                return "comando";
+            case "chat,command":
+                return "chat,comando";
+            case "session":
+                return "sessão";
+            case "+session":
+                return "+sessão";
+            case "-session":
+                return "-sessão";
+            case "username":
+                return "usuário";
+            default:
+                if (token.contains(",")) {
+                    String[] parts = token.split(",");
+                    StringBuilder joined = new StringBuilder();
+                    for (int i = 0; i < parts.length; i++) {
+                        if (i > 0) {
+                            joined.append(',');
+                        }
+                        joined.append(actionDisplayLabel(parts[i].trim()));
+                    }
+                    return joined.toString();
+                }
+                return token;
+        }
+    }
+
+    private static String actionGroupTitle(String subtitle) {
+        if ("kill / spawn".equalsIgnoreCase(subtitle)) {
+            return "morte / spawn";
+        }
+        if ("chat / command".equalsIgnoreCase(subtitle)) {
+            return "chat / comando";
+        }
+        if ("block".equalsIgnoreCase(subtitle)) {
+            return "bloco";
+        }
+        if ("container".equalsIgnoreCase(subtitle)) {
+            return "contêiner";
+        }
+        if ("inventory".equalsIgnoreCase(subtitle)) {
+            return "inventário";
+        }
+        if ("item".equalsIgnoreCase(subtitle)) {
+            return "item";
+        }
+        return subtitle;
     }
 
     static String truncateButton(String text, int maxLen) {
