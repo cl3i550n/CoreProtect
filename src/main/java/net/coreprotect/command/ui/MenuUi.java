@@ -347,25 +347,25 @@ public final class MenuUi {
         screen.addBody(Color.DARK_AQUA + root + " help <command> " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_COMMAND));
         screen.addBody(Color.GREY + root + " consumer <pause|resume> " + Color.WHITE + "- " + Phrase.build(Phrase.HELP_CONSUMER_COMMAND) + " (" + Phrase.build(Phrase.COMMAND_CONSOLE) + ")");
 
-        addTopicButton(screen, "Parameters", "params", safeLabel);
-        addTopicButton(screen, "Lookup", "lookup", safeLabel);
-        addTopicButton(screen, "Rollback", "rollback", safeLabel);
-        addTopicButton(screen, "Restore", "restore", safeLabel);
-        addTopicButton(screen, "Inspect", "inspect", safeLabel);
-        addTopicButton(screen, "Near", "near", safeLabel);
-        addTopicButton(screen, "Page", "page", safeLabel);
-        addTopicButton(screen, "Purge", "purge", safeLabel);
-        addTopicButton(screen, "Teleport", "teleport", safeLabel);
+        addTopicButton(screen, "Parâmetros", "params", safeLabel);
+        addTopicButton(screen, "Consulta", "lookup", safeLabel);
+        addTopicButton(screen, "Reversão", "rollback", safeLabel);
+        addTopicButton(screen, "Restauração", "restore", safeLabel);
+        addTopicButton(screen, "Inspetor", "inspect", safeLabel);
+        addTopicButton(screen, "Próximo", "near", safeLabel);
+        addTopicButton(screen, "Página", "page", safeLabel);
+        addTopicButton(screen, "Limpeza", "purge", safeLabel);
+        addTopicButton(screen, "Teleporte", "teleport", safeLabel);
         addTopicButton(screen, "Status", "status", safeLabel);
         addTopicButton(screen, "Reload", "reload", safeLabel);
-        addTopicButton(screen, "Users (u:)", "u", safeLabel);
-        addTopicButton(screen, "Time (t:)", "t", safeLabel);
-        addTopicButton(screen, "Radius (r:)", "r", safeLabel);
+        addTopicButton(screen, "Usuários (u:)", "u", safeLabel);
+        addTopicButton(screen, "Tempo (t:)", "t", safeLabel);
+        addTopicButton(screen, "Raio (r:)", "r", safeLabel);
         addTopicButton(screen, "Coords (c:)", "c:", safeLabel);
-        addTopicButton(screen, "Action (a:)", "a", safeLabel);
-        addTopicButton(screen, "Include (i:)", "i:", safeLabel);
-        addTopicButton(screen, "Exclude (e:)", "e", safeLabel);
-        addTopicButton(screen, "Filter (f:)", "f", safeLabel);
+        addTopicButton(screen, "Ação (a:)", "a", safeLabel);
+        addTopicButton(screen, "Incluir (i:)", "i:", safeLabel);
+        addTopicButton(screen, "Excluir (e:)", "e", safeLabel);
+        addTopicButton(screen, "Filtro (f:)", "f", safeLabel);
 
         screen.addButton(UiButton.of(
                 Phrase.build(Phrase.UI_ACTION_MENU),

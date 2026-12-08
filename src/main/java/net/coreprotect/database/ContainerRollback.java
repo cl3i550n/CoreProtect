@@ -69,7 +69,7 @@ public class ContainerRollback extends Rollback {
                     ? Lookup.performLookupRaw(statement, user, checkUuids, checkUsers, restrictList, excludeList, excludeUserList, actionList, EntityActionFilter.DEFAULT, EntityLookupContext.legacy(Collections.emptySet(), Collections.emptySet()), location, radius, null, startTime, endTime, -1, -1, restrictWorld, lookup, null, replaySnapshot)
                     : Lookup.performLookupRaw(statement, user, checkUuids, checkUsers, restrictList, excludeList, excludeUserList, actionList, location, radius, null, startTime, endTime, -1, -1, restrictWorld, lookup);
             if (lookupList == null) {
-                sendAborted(user, "Unable to load container rollback records from the database.");
+                sendAborted(user, "Não foi possível carregar os registros de reversão de contêiner do banco de dados.");
                 return false;
             }
             if (rollbackType == 1) {
@@ -133,7 +133,7 @@ public class ContainerRollback extends Rollback {
                     if (e instanceof InterruptedException) {
                         Thread.currentThread().interrupt();
                     }
-                    sendAborted(user, e instanceof TimeoutException ? "Timed out waiting for the container task." : "Interrupted while waiting for the container task.");
+                    sendAborted(user, e instanceof TimeoutException ? "Tempo esgotado ao aguardar a tarefa do contêiner." : "Interrompido ao aguardar a tarefa do contêiner.");
                     return false;
                 }
             }

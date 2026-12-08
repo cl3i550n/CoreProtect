@@ -152,7 +152,7 @@ public class Rollback extends RollbackUtil {
             }
 
             if (lookupList == null) {
-                sendAborted(user, "Unable to load rollback records from the database.");
+                sendAborted(user, "Não foi possível carregar os registros de reversão do banco de dados.");
                 return null;
             }
 
@@ -241,7 +241,7 @@ public class Rollback extends RollbackUtil {
                     itemList = Lookup.performLookupRaw(statement, user, checkUuids, checkUsers, itemRestrictList, itemExcludeList, excludeUserList, itemActionList, EntityActionFilter.DEFAULT, entityContext, location, radius, null, startTime, endTime, -1, -1, restrictWorld, lookup, null);
                 }
                 if (itemList == null) {
-                    sendAborted(user, "Unable to load container rollback records from the database.");
+                    sendAborted(user, "Não foi possível carregar os registros de reversão de contêiner do banco de dados.");
                     return null;
                 }
 
@@ -482,7 +482,7 @@ public class Rollback extends RollbackUtil {
     }
 
     protected static void sendAborted(CommandSender user, String reason) {
-        Chat.console("Rollback/restore for " + (user == null ? "#server" : user.getName()) + " aborted: " + reason);
+        Chat.console("Reversão/restauração de " + (user == null ? "#server" : user.getName()) + " abortada: " + reason);
         sendAborted(user);
     }
 

@@ -81,7 +81,8 @@ Language codes can be entered in `config.yml` for automatic online translation.
 | Pashto | `ps` |
 | Persian | `fa` |
 | Polish | `pl` |
-| Portuguese (Portugal, Brazil) | `pt` |
+| Portuguese (Brazil) | `pt-br` |
+| Portuguese (Portugal) | `pt` |
 | Punjabi | `pa` |
 | Romanian | `ro` |
 | Russian | `ru` |

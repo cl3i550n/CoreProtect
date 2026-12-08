@@ -3788,35 +3788,35 @@ public class ConfigHandler {
         }
         List<String> notes = new ArrayList<>();
         if (previous.databaseType != null && next.databaseType != null && previous.databaseType != next.databaseType) {
-            notes.add("Database type changed (" + previous.databaseType.getDisplayName() + " \u2192 " + next.databaseType.getDisplayName() + ").");
+            notes.add("Tipo de banco alterado (" + previous.databaseType.getDisplayName() + " \u2192 " + next.databaseType.getDisplayName() + ").");
         }
         if (((previous.databaseType != null && previous.databaseType.isSQLite()) || (next.databaseType != null && next.databaseType.isSQLite()))
                 && !Objects.equals(previous.sqliteFile, next.sqliteFile)) {
-            notes.add("SQLite file changed (" + previous.sqliteFile + " \u2192 " + next.sqliteFile + ").");
+            notes.add("Arquivo SQLite alterado (" + previous.sqliteFile + " \u2192 " + next.sqliteFile + ").");
         }
         if (((previous.databaseType != null && previous.databaseType.isDuckDB()) || (next.databaseType != null && next.databaseType.isDuckDB()))
                 && !Objects.equals(previous.duckdbFile, next.duckdbFile)) {
-            notes.add("DuckDB file changed (" + previous.duckdbFile + " \u2192 " + next.duckdbFile + ").");
+            notes.add("Arquivo DuckDB alterado (" + previous.duckdbFile + " \u2192 " + next.duckdbFile + ").");
         }
         if (previous.databaseType != null && next.databaseType != null && previous.databaseType.isDuckDB() && next.databaseType.isDuckDB()
                 && (!Objects.equals(previous.duckdbMemoryLimit, next.duckdbMemoryLimit)
                         || previous.duckdbThreads != next.duckdbThreads
                         || !Objects.equals(previous.duckdbMaxTempDirectorySize, next.duckdbMaxTempDirectorySize))) {
-            notes.add("DuckDB resource settings changed.");
+            notes.add("Configurações de recursos do DuckDB alteradas.");
         }
         if (previous.databaseType != null && next.databaseType != null && previous.databaseType.isClickHouse() && next.databaseType.isClickHouse()
                 && (!Objects.equals(previous.clickhouseHost, next.clickhouseHost)
                         || previous.clickhousePort != next.clickhousePort
                         || !Objects.equals(previous.clickhouseDatabase, next.clickhouseDatabase)
                         || previous.clickhouseTls != next.clickhouseTls)) {
-            notes.add("ClickHouse endpoint settings changed.");
+            notes.add("Configurações de endpoint do ClickHouse alteradas.");
         }
         if (!Objects.equals(previous.tablePrefix, next.tablePrefix)) {
-            notes.add("Table prefix changed (" + previous.tablePrefix + " \u2192 " + next.tablePrefix + ").");
+            notes.add("Prefixo de tabela alterado (" + previous.tablePrefix + " \u2192 " + next.tablePrefix + ").");
         }
         if (((previous.databaseType != null && previous.databaseType.isSQLite()) || (next.databaseType != null && next.databaseType.isSQLite()))
                 && previous.disableWal != next.disableWal) {
-            notes.add("SQLite WAL mode changed (" + (!previous.disableWal ? "WAL" : "DELETE") + " \u2192 " + (!next.disableWal ? "WAL" : "DELETE") + ").");
+            notes.add("Modo WAL do SQLite alterado (" + (!previous.disableWal ? "WAL" : "DELETE") + " \u2192 " + (!next.disableWal ? "WAL" : "DELETE") + ").");
         }
         return notes.isEmpty() ? Collections.emptyList() : Collections.unmodifiableList(notes);
     }

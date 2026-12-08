@@ -64,7 +64,7 @@ public final class RollbackDiagnostics {
         String safeDetails = (details == null || details.isEmpty())
                 ? ("user: " + actor + ", operation: " + operation)
                 : details;
-        Chat.console("Rollback or restore failed: " + safeReason + " (" + safeDetails + ").");
+        Chat.console("Reversão ou restauração falhou: " + safeReason + " (" + safeDetails + ").");
         if (failure != null) {
             ErrorReporter.report(failure);
         }

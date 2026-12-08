@@ -463,20 +463,21 @@ final class LookupFilterEditors {
                     host.reopenHub(p, draft.toBuilder().action("").build()))));
 
             boolean blockActive = matchesAny(currentAction, "block", "+block", "-block");
-            screen.addButton(UiButton.of((blockActive ? Color.DARK_AQUA : "") + "block…", "block, +block, -block", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((blockActive ? Color.DARK_AQUA : "") + "bloco…", "block, +block, -block", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "block", List.of("block", "+block", "-block"), null))));
 
             boolean containerActive = matchesAny(currentAction, "container", "+container", "-container");
-            screen.addButton(UiButton.of((containerActive ? Color.DARK_AQUA : "") + "container…", "container, +container, -container", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((containerActive ? Color.DARK_AQUA : "") + "contêiner…", "container, +container, -container", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "container", List.of("container", "+container", "-container"), null))));
 
             boolean inventoryActive = matchesAny(currentAction, "inventory", "+inventory", "-inventory");
             String invNote = draft.users().isEmpty() ? Phrase.build(Phrase.MISSING_ACTION_USER) : null;
-            screen.addButton(UiButton.of((inventoryActive ? Color.DARK_AQUA : "") + "inventory…", "inventory, +inventory, -inventory", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((inventoryActive ? Color.DARK_AQUA : "") + "inventário…", "inventory, +inventory, -inventory", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "inventory", List.of("inventory", "+inventory", "-inventory"), invNote))));
 
             for (String single : new String[] { "kill", "spawn", "sign" }) {
-                String singleLabel = single.equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + single : single;
+                String display = single.equals("kill") ? "morte" : single.equals("spawn") ? "spawn" : "placa";
+                String singleLabel = single.equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + display : display;
                 screen.addButton(UiButton.of(singleLabel, "a:" + single, UiAction.callback((p, r) ->
                         host.reopenHub(p, draft.toBuilder().action(single).build()))));
             }
@@ -506,20 +507,20 @@ final class LookupFilterEditors {
 
         if (canBlock) {
             boolean active = matchesAny(currentAction, "block", "+block", "-block");
-            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "block…", "block, +block, -block", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "bloco…", "block, +block, -block", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "block", List.of("block", "+block", "-block"), null))));
         }
 
         if (canContainer) {
             boolean active = matchesAny(currentAction, "container", "+container", "-container");
-            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "container…", "container, +container, -container", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "contêiner…", "container, +container, -container", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "container", List.of("container", "+container", "-container"), null))));
         }
 
         if (canInventory) {
             boolean active = matchesAny(currentAction, "inventory", "+inventory", "-inventory");
             String note = draft.users().isEmpty() ? Phrase.build(Phrase.MISSING_ACTION_USER) : null;
-            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "inventory…", "inventory, +inventory, -inventory", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "inventário…", "inventory, +inventory, -inventory", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "inventory", List.of("inventory", "+inventory", "-inventory"), note))));
         }
 
@@ -530,18 +531,18 @@ final class LookupFilterEditors {
         }
 
         if (canClick) {
-            String clickLabel = "click".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "click" : "click";
+            String clickLabel = "click".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "clique" : "clique";
             screen.addButton(UiButton.of(clickLabel, "a:click", UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action("click").build()))));
         }
 
         if (canKill && canSpawn) {
             boolean active = matchesAny(currentAction, "kill", "spawn", "kill,spawn");
-            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "kill / spawn…", "kill, spawn, kill,spawn", UiAction.callback((p, r) ->
+            screen.addButton(UiButton.of((active ? Color.DARK_AQUA : "") + "morte / spawn…", "kill, spawn, kill,spawn", UiAction.callback((p, r) ->
                     openSimpleActionSubEditor(p, host, draft, "kill / spawn", List.of("kill", "spawn", "kill,spawn"), null))));
         }
         else if (canKill) {
-            String killLabel = "kill".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "kill" : "kill";
+            String killLabel = "kill".equalsIgnoreCase(currentAction) ? Color.DARK_AQUA + "morte" : "morte";
             screen.addButton(UiButton.of(killLabel, "a:kill", UiAction.callback((p, r) ->
                     host.reopenHub(p, draft.toBuilder().action("kill").build()))));
         }

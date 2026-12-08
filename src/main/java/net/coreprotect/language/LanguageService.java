@@ -2,15 +2,18 @@ package net.coreprotect.language;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.nio.channels.ClosedByInterruptException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
@@ -69,6 +72,21 @@ public final class LanguageService {
                             logger.log(Level.WARNING, "Unable to load CoreProtect language cache.", e);
                         }
                     }
+                    return;
+                }
+
+                Map<Phrase, String> bundled = loadBundledPhrases(languageCode);
+                if (!bundled.isEmpty()) {
+                    applyTranslations(bundled);
+                    try {
+                        writeCache(dataDirectory.resolve(ConfigFile.LANGUAGE_CACHE), pluginVersion, languageCode, bundled);
+                    }
+                    catch (IOException e) {
+                        ErrorReporter.report(e);
+                        if (logger != null) {
+                            logger.log(Level.WARNING, "Unable to cache CoreProtect bundled language pack.", e);
+                        }
+                    }
                 }
             }
             catch (Exception e) {
@@ -113,6 +131,14 @@ public final class LanguageService {
                 if (isValidCache(normalizedDir, pluginVersion, languageCode)) {
                     return;
                 }
+
+                Map<Phrase, String> bundled = loadBundledPhrases(languageCode);
+                if (!bundled.isEmpty()) {
+                    applyTranslations(bundled);
+                    writeCache(normalizedDir.resolve(ConfigFile.LANGUAGE_CACHE), pluginVersion, languageCode, bundled);
+                    return;
+                }
+
                 if (isAborted(abortCheck)) {
                     return;
                 }
@@ -143,12 +169,7 @@ public final class LanguageService {
                     if (isAborted(abortCheck) || ConfigFile.getLanguageEpoch() != currentRequest.generation) {
                         return;
                     }
-                    for (Map.Entry<Phrase, String> entry : translated.entrySet()) {
-                        Phrase phrase = entry.getKey();
-                        if (Objects.equals(phrase.getPhrase(), phrase.getUserPhrase())) {
-                            Language.setTranslatedPhrase(phrase, entry.getValue());
-                        }
-                    }
+                    applyTranslations(translated);
                     writeCache(normalizedDir.resolve(ConfigFile.LANGUAGE_CACHE), pluginVersion, languageCode, translated);
                 }
             }
@@ -171,6 +192,75 @@ public final class LanguageService {
                     IN_FLIGHT.remove(currentRequest);
                 }
             }
+        }
+    }
+
+    private static void applyTranslations(Map<Phrase, String> translated) {
+        for (Map.Entry<Phrase, String> entry : translated.entrySet()) {
+            Phrase phrase = entry.getKey();
+            if (Objects.equals(phrase.getPhrase(), phrase.getUserPhrase())) {
+                Language.setTranslatedPhrase(phrase, entry.getValue());
+            }
+        }
+    }
+
+    static Map<Phrase, String> loadBundledPhrases(String languageCode) {
+        for (String candidate : bundledResourceCandidates(languageCode)) {
+            try (InputStream stream = LanguageService.class.getClassLoader().getResourceAsStream("lang/" + candidate)) {
+                if (stream == null) {
+                    continue;
+                }
+                Map<String, String> raw = new LinkedHashMap<>();
+                ConfigFile.load(stream, raw, true);
+                if (raw.isEmpty()) {
+                    continue;
+                }
+                Map<Phrase, String> translated = new TreeMap<>();
+                for (Map.Entry<String, String> entry : raw.entrySet()) {
+                    String value = entry.getValue();
+                    if (value == null || value.isBlank()) {
+                        continue;
+                    }
+                    try {
+                        translated.put(Phrase.valueOf(entry.getKey()), value);
+                    }
+                    catch (IllegalArgumentException ignored) {
+                    }
+                }
+                if (!translated.isEmpty()) {
+                    return translated;
+                }
+            }
+            catch (IOException ignored) {
+            }
+        }
+        return Collections.emptyMap();
+    }
+
+    static List<String> bundledResourceCandidates(String languageCode) {
+        String normalized = normalizeLanguage(languageCode).replace('_', '-');
+        List<String> candidates = new ArrayList<>();
+
+        // pt = Portugal, pt-br = Brasil — never cross-fallback between them.
+        if (normalized.equals("pt-br") || normalized.equals("pt-brs") || normalized.equals("pt-bra")) {
+            addCandidate(candidates, "pt-br.yml");
+            return candidates;
+        }
+        if (normalized.equals("pt") || normalized.equals("pt-pt") || normalized.equals("pt-portugal")) {
+            addCandidate(candidates, "pt.yml");
+            return candidates;
+        }
+
+        addCandidate(candidates, normalized + ".yml");
+        if (normalized.contains("-")) {
+            addCandidate(candidates, normalized.substring(0, normalized.indexOf('-')) + ".yml");
+        }
+        return candidates;
+    }
+
+    private static void addCandidate(List<String> candidates, String name) {
+        if (!candidates.contains(name)) {
+            candidates.add(name);
         }
     }
 

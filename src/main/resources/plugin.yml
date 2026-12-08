@@ -8,28 +8,28 @@ website: http://coreprotect.net
 author: Intelli
 softdepend: [WorldEdit]
 description: >
-             Provides block protection for your server.
+             Proteção e registro de blocos para o seu servidor.
 libraries:
   - org.duckdb:duckdb_jdbc:${duckdb.version}
 commands:
   co:
-    description: Utilize the plugin
+    description: Utilizar o plugin CoreProtect
     permission: coreprotect.co
-    permission-message: §3CoreProtect §f- You do not have permission to do that.
+    permission-message: §3CoreProtect §f- Você não tem permissão para fazer isso.
     usage: /<command> <params>
   core:
-    description: Utilize the plugin
+    description: Utilizar o plugin CoreProtect
     permission: coreprotect.core
-    permission-message: §3CoreProtect §f- You do not have permission to do that.
+    permission-message: §3CoreProtect §f- Você não tem permissão para fazer isso.
     usage: /<command> <params>
   coreprotect:
-    description: Utilize the plugin
+    description: Utilizar o plugin CoreProtect
     permission: coreprotect.coreprotect
-    permission-message: §3CoreProtect §f- You do not have permission to do that.
+    permission-message: §3CoreProtect §f- Você não tem permissão para fazer isso.
     usage: /<command> <params>
 permissions:
     coreprotect.*:
-        description: Gives access to all CoreProtect actions and commands
+        description: Dá acesso a todas as ações e comandos do CoreProtect
         default: op
         children: 
             coreprotect.rollback: true
@@ -59,16 +59,16 @@ permissions:
             coreprotect.migrate: true
             coreprotect.give: false
     coreprotect.co:
-        description: Has permission to access the CoreProtect /co command
+        description: Permite usar o comando /co do CoreProtect
         default: true
     coreprotect.core:
-        description: Has permission to access the CoreProtect /core command
+        description: Permite usar o comando /core do CoreProtect
         default: false
     coreprotect.coreprotect:
-        description: Has permission to access the CoreProtect /coreprotect command
+        description: Permite usar o comando /coreprotect do CoreProtect
         default: false
     coreprotect.lookup:
-        description: Has permission to use the lookup command
+        description: Permite usar o comando de consulta (lookup)
         default: op
         children:
             coreprotect.lookup.near: true
@@ -85,77 +85,77 @@ permissions:
             coreprotect.lookup.kill: true
             coreprotect.lookup.spawn: true
     coreprotect.lookup.near:
-        description: Has permission to lookup nearby changes via the near command
+        description: Permite consultar atividade próxima com o comando near
         default: op
     coreprotect.lookup.chat:
-        description: Has permission to lookup chat messages
+        description: Permite consultar mensagens do chat
         default: op
     coreprotect.lookup.command:
-        description: Has permission to lookup player commands
+        description: Permite consultar comandos usados por jogadores
         default: op
     coreprotect.lookup.session:
-        description: Has permission to lookup player sessions
+        description: Permite consultar sessões de jogadores
         default: op
     coreprotect.lookup.username:
-        description: Has permission to lookup player username changes
+        description: Permite consultar mudanças de nome de usuário
         default: op
     coreprotect.lookup.block:
-        description: Has permission to lookup block data
+        description: Permite consultar dados de blocos
         default: op
     coreprotect.lookup.sign:
-        description: Has permission to lookup sign messages
+        description: Permite consultar mensagens de placas
         default: op
     coreprotect.lookup.click:
-        description: Has permission to lookup player interactions
+        description: Permite consultar interações de jogadores
         default: op
     coreprotect.lookup.container:
-        description: Has permission to lookup container transactions
+        description: Permite consultar transações de contêineres
         default: op
     coreprotect.lookup.inventory:
-        description: Has permission to lookup inventory transactions
+        description: Permite consultar transações de inventário
         default: op
     coreprotect.lookup.item:
-        description: Has permission to lookup item transactions
+        description: Permite consultar transações de itens
         default: op
     coreprotect.lookup.kill:
-        description: Has permission to lookup entity kills
+        description: Permite consultar mortes de entidades
         default: op
     coreprotect.lookup.spawn:
-        description: Has permission to lookup entity spawns
+        description: Permite consultar spawns de entidades
         default: op
     coreprotect.rollback:
-        description: Has permission to perform rollbacks
+        description: Permite executar reversões (rollback)
         default: op
     coreprotect.restore:
-        description: Has permission to perform restores
+        description: Permite executar restaurações
         default: op
     coreprotect.inspect:
-        description: Has permission to use the inspector
+        description: Permite usar o inspetor
         default: op
     coreprotect.help:
-        description: Has permission to use the help command
+        description: Permite usar o comando de ajuda
         default: op
     coreprotect.purge:
-        description: Has permission to use the purge command
+        description: Permite usar o comando de limpeza (purge)
         default: op
     coreprotect.teleport:
-        description: Has permission to use the teleport command
+        description: Permite usar o comando de teleporte
         default: op
     coreprotect.reload:
-        description: Has permission to use the reload command
+        description: Permite usar o comando de reload
         default: op
     coreprotect.status:
-        description: Has permission to use the status command
+        description: Permite usar o comando de status
         default: op
     coreprotect.consumer:
-        description: Has permission to use the consumer command
+        description: Permite usar o comando do consumidor
         default: op
     coreprotect.networking:
-        description: Has permission to use the networking API
+        description: Permite usar a API de networking
         default: op
     coreprotect.migrate:
-        description: Has permission to migrate the database
+        description: Permite migrar o banco de dados
         default: op
     coreprotect.give:
-        description: Has permission to use the give command
+        description: Permite usar o comando give
         default: false
